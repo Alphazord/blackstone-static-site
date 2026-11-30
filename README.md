@@ -23,28 +23,53 @@ Rebuild after setting it — the value is inlined at build time.
 
 ```bash
 pnpm install        # install dependencies
-pnpm dev            # local development server (http://localhost:3000)
+pnpm dev            # local development server (runs via OpenNext Cloudflare dev)
 pnpm lint           # ESLint
 pnpm typecheck      # tsc --noEmit
-pnpm build          # static export → ./out
+pnpm build          # next build (compile check)
+pnpm deploy         # opennextjs-cloudflare build + deploy to Cloudflare Workers
+pnpm preview        # opennextjs-cloudflare build + local preview via wrangler
+pnpm cf-typegen     # wrangler types → env.d.ts
 ```
 
-## Static export
+## Deployment — Cloudflare Workers via OpenNext
 
-`next.config.ts` sets:
-
-- `output: "export"` — every route is pre-rendered to HTML in `./out`
-- `trailingSlash: true` — `/about/`, `/products/`, … (hosting-friendly)
-- `images.unoptimized: true` — no image optimizer/server runtime needed
-
-Serve the result with any static file server:
+The site deploys to [Cloudflare Workers](https://workers.cloudflare.com/) using
+[OpenNext Cloudflare](https://github.com/opennextjs/opennextjs) (`@opennextjs/cloudflare`).
+`next.config.ts` no longer uses `output: "export"`; the build output lives in
+`.open-next/` and is published with `wrangler`.
 
 ```bash
-pnpm build
-npx serve out          # or: python3 -m http.server 4173 --directory out
+pnpm install
+pnpm deploy          # requires CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID
 ```
 
-The site needs **no server, no API routes and no database**.
+Locally:
+
+```bash
+pnpm preview         # build + serve via wrangler for final QA before deploy
+```
+
+GitHub Actions (`.github/workflows/deploy.yml`) deploys automatically on every
+push to `main` after `pnpm lint && pnpm typecheck`. Add these secrets to the
+repo (Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_API_TOKEN` — Cloudflare API token with Workers edit permissions
+- `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID
+
+### Before you deploy — set the site URL
+
+Canonical URLs, `sitemap.xml`, `robots.txt`, Open Graph / Twitter metadata and
+JSON-LD are all built from `NEXT_PUBLIC_SITE_URL`. If it is not set, they fall
+back to `http://localhost:3000`, which will be wrong in production.
+
+```bash
+cp .env.local.example .env.local
+# then edit .env.local and set the real production domain, e.g.
+# NEXT_PUBLIC_SITE_URL=https://www.blackstonetrading.com
+```
+
+Rebuild after setting it — the value is inlined at build time.
 
 ## Project structure
 
