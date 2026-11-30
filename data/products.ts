@@ -2,11 +2,8 @@ export interface Product {
   readonly id: string;
   readonly slug: string;
   readonly name: string;
-  readonly image: string;
-  readonly imageAlt: string;
+  readonly icon: string;
 }
-
-const alt = (n: string): string => `Illustrative artwork representing ${n}`;
 
 /**
  * The eight product categories listed in the company profile, in profile order.
@@ -14,14 +11,14 @@ const alt = (n: string): string => `Illustrative artwork representing ${n}`;
  * descriptions, grades, specifications, origins or prices.
  */
 export const products: readonly Product[] = [
-  { id: "01", slug: "sulphur", name: "Sulphur", image: "/images/products/sulphur.webp", imageAlt: alt("Sulphur") },
-  { id: "02", slug: "furnace-oil", name: "Furnace Oil", image: "/images/products/furnace-oil.webp", imageAlt: alt("Furnace Oil") },
-  { id: "03", slug: "fuel-oil", name: "Fuel Oil", image: "/images/products/fuel-oil.webp", imageAlt: alt("Fuel Oil") },
-  { id: "04", slug: "mho", name: "MHO", image: "/images/products/mho.webp", imageAlt: alt("MHO") },
-  { id: "05", slug: "mto", name: "MTO", image: "/images/products/mto.webp", imageAlt: alt("MTO") },
-  { id: "06", slug: "10-ppm", name: "10 PPM", image: "/images/products/10-ppm.webp", imageAlt: alt("10 PPM") },
-  { id: "07", slug: "ldo", name: "LDO", image: "/images/products/ldo.webp", imageAlt: alt("LDO") },
-  { id: "08", slug: "aromatic-products", name: "Aromatic Products", image: "/images/products/aromatic-products.webp", imageAlt: alt("Aromatic Products") },
+  { id: "01", slug: "furnace-oil", name: "Furnace Oil", icon: "Flame" },
+  { id: "02", slug: "mto", name: "MTO", icon: "Droplet" },
+  { id: "03", slug: "mho", name: "MHO", icon: "Ship" },
+  { id: "04", slug: "sulphur", name: "Sulphur", icon: "Droplet" },
+  { id: "05", slug: "fuel-oil", name: "Fuel Oil", icon: "FlameKeeper" },
+  { id: "06", slug: "10-ppm", name: "10 PPM", icon: "Gauge" },
+  { id: "07", slug: "ldo", name: "LDO", icon: "Fuel" },
+  { id: "08", slug: "aromatic-products", name: "Aromatic Products", icon: "Flask" },
 ] as const;
 
 if (products.length !== 8) {

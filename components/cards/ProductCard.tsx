@@ -1,28 +1,42 @@
-import Image from "next/image";
+import type { SVGProps } from "react";
 import { ArrowIcon } from "@/components/ui/JsonLd";
 import type { Product } from "@/data/products";
+import {
+  Flame,
+  Droplet,
+  Ship,
+  Lamp,
+  Gauge,
+  Fuel,
+  FlaskConical,
+} from "lucide-react";
 
 type Props = {
   product: Product;
-  showImage?: boolean;
 };
 
+/** Lucide icon used per product, keyed by product slug. */
+const PRODUCT_ICONS: Record<string, React.ComponentType<SVGProps<SVGSVGElement>>> =
+  {
+    "furnace-oil": Flame,
+    mto: Droplet,
+    mho: Ship,
+    sulphur: Droplet,
+    "fuel-oil": Lamp,
+    "10-ppm": Gauge,
+    ldo: Fuel,
+    "aromatic-products": FlaskConical,
+  };
+
 /** Single product tile: number, name and an enquiry action. */
-export function ProductCard({ product, showImage = true }: Props) {
+export function ProductCard({ product }: Props) {
+  const Icon = PRODUCT_ICONS[product.slug];
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-line)] bg-white transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-gold)] hover:shadow-[var(--shadow-card)]">
-      {showImage ? (
-        <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-ivory)]">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            width={1200}
-            height={900}
-            sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 100vw"
-            className="h-full w-full object-cover"
-          />
-        </div>
-      ) : null}
+      <div className="flex-shrink-0 h-20 w-full flex items-center justify-center rounded-xl bg-[var(--color-ivory)] mb-4">
+        <Icon className="h-12 w-12 text-[var(--color-gold-strong)]" aria-hidden="true" />
+      </div>
 
       <div className="flex flex-1 flex-col p-5">
         <span className="font-body text-xs font-semibold tracking-[0.18em] text-[var(--color-gold-strong)]">
