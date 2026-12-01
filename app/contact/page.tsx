@@ -4,6 +4,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ContactCard } from "@/components/cards/ContactCard";
+import { CountryPhoneGroup } from "@/components/cards/CountryPhoneGroup";
 import { EnquiryForm, FormSkeleton } from "@/components/form/EnquiryForm";
 import { absoluteUrl, company } from "@/data/company";
 
@@ -49,7 +50,7 @@ export default function ContactPage() {
           title="Our Contact Details"
           description="Reach our team directly by phone or email, or send your requirements using the enquiry form."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:gap-8">
           <ContactCard label="Office Address">
             <span className="block">
               {company.address.lines.map((line) => (
@@ -60,21 +61,6 @@ export default function ContactPage() {
             </span>
           </ContactCard>
 
-          <ContactCard label="Phone">
-            <ul className="flex flex-col gap-2">
-              {company.phones.map((phone) => (
-                <li key={phone.tel}>
-                  <a
-                    href={`tel:${phone.tel}`}
-                    className="font-medium text-[var(--color-gold-strong)] underline-offset-4 hover:underline"
-                  >
-                    {phone.display}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </ContactCard>
-
           <ContactCard label="Email">
             <a
               href={`mailto:${company.email}`}
@@ -83,6 +69,10 @@ export default function ContactPage() {
               {company.email}
             </a>
           </ContactCard>
+        </div>
+
+        <div className="mt-8">
+          <CountryPhoneGroup groups={company.phones} />
         </div>
       </Section>
 
@@ -111,7 +101,7 @@ export default function ContactPage() {
       </Section>
 
       {/* Office location */}
-      <Section tone="white" labelledBy="contact-office-title">
+      {/* <Section tone="white" labelledBy="contact-office-title">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionHeading id="contact-office-title" title="Our Office" />
@@ -137,7 +127,7 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-      </Section>
+      </Section> */}
     </>
   );
 }

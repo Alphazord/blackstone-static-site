@@ -25,16 +25,28 @@ const i = (n: number, slug: string, name: string): Industry => ({
  * `id` numbers follow the profile's order (1 Aluminium … 14 Fertilizer units).
  */
 export const industryGroups: readonly IndustryGroupData[] = [
+ {
+  slug: "chemical-process",
+  title: "Chemical & Process Industries",
+  image: "/images/industries/chemical-process.webp",
+  imageAlt: "Illustrative artwork of process columns and pipe racks",
+  industries: [
+    i(1, "pharmaceutical-industry", "Pharmaceutical industry"),
+    i(2, "chemical-industries", "Chemical industries"),
+    i(3, "polymer-plants", "Polymer plants"),
+    i(4, "fertilizer-units", "Fertilizer units"),
+  ],
+},
   {
     slug: "heavy-industry",
     title: "Heavy Industry & Manufacturing",
     image: "/images/industries/heavy-manufacturing.webp",
     imageAlt: "Illustrative artwork of heavy industrial manufacturing at dusk",
     industries: [
-      i(1, "aluminium-industry", "Aluminium industry"),
-      i(2, "steel-factories", "Steel factories"),
-      i(6, "cement-plants", "Cement plants"),
-      i(7, "glass-ceramic-industries", "Glass & ceramic industries"),
+      i(5, "aluminium-industry", "Aluminium industry"),
+      i(6, "steel-factories", "Steel factories"),
+      i(7, "cement-plants", "Cement plants"),
+      i(8, "glass-ceramic-industries", "Glass & ceramic industries"),
     ],
   },
   {
@@ -43,21 +55,9 @@ export const industryGroups: readonly IndustryGroupData[] = [
     image: "/images/industries/energy-utilities.webp",
     imageAlt: "Illustrative artwork of a power plant, pylons and a tanker",
     industries: [
-      i(5, "thermal-power-plants", "Thermal power plants"),
-      i(8, "marine-ship-bunker-fuel", "Marine / ship bunker fuel"),
-      i(12, "dual-fuel-industrial-systems", "Dual-fuel industrial systems"),
-    ],
-  },
-  {
-    slug: "chemical-process",
-    title: "Chemical & Process Industries",
-    image: "/images/industries/chemical-process.webp",
-    imageAlt: "Illustrative artwork of process columns and pipe racks",
-    industries: [
-      i(4, "pharmaceutical-industry", "Pharmaceutical industry"),
-      i(11, "chemical-industries", "Chemical industries"),
-      i(13, "polymer-plants", "Polymer plants"),
-      i(14, "fertilizer-units", "Fertilizer units"),
+      i(9, "thermal-power-plants", "Thermal power plants"),
+      i(10, "marine-ship-bunker-fuel", "Marine / ship bunker fuel"),
+      i(11, "dual-fuel-industrial-systems", "Dual-fuel industrial systems"),
     ],
   },
   {
@@ -66,9 +66,9 @@ export const industryGroups: readonly IndustryGroupData[] = [
     image: "/images/industries/process-manufacturing.webp",
     imageAlt: "Illustrative artwork of factory roofs, silos and chimneys",
     industries: [
-      i(3, "biscuit-factories", "Biscuit factories"),
-      i(9, "textile-dyeing-finishing-steam-generation", "Textile dyeing, finishing & steam generation"),
-      i(10, "paper-mills", "Paper mills"),
+      i(12, "biscuit-factories", "Biscuit factories"),
+      i(13, "textile-dyeing-finishing-steam-generation", "Textile dyeing, finishing & steam generation"),
+      i(14, "paper-mills", "Paper mills"),
     ],
   },
 ] as const;

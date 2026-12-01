@@ -42,7 +42,7 @@ const organizationJsonLd = {
   url: absoluteUrl("/"),
   logo: absoluteUrl("/images/brand/black-stone-logo.png"),
   email: company.email,
-  telephone: company.phones.map((phone) => phone.tel),
+  telephone: company.allPhones.map((phone) => phone.tel),
   address: {
     "@type": "PostalAddress",
     streetAddress: company.address.street,

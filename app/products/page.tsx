@@ -7,6 +7,7 @@ import { ProductGrid } from "@/components/sections/ProductGrid";
 import { SupplyNetwork } from "@/components/sections/SupplyNetwork";
 import { ProductGallery } from "@/components/sections/ProductGallery";
 import { ContactCard } from "@/components/cards/ContactCard";
+import { CountryPhoneGroup } from "@/components/cards/CountryPhoneGroup";
 import { Button } from "@/components/ui/Button";
 import { absoluteUrl, company } from "@/data/company";
 import { sulphurPhotos } from "@/data/products";
@@ -95,20 +96,7 @@ export default function ProductsPage() {
           description="Product availability and specifications can be confirmed against individual requirements. Contact our team to discuss your product, quantity and delivery requirements."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:max-w-4xl">
-          <ContactCard label="Phone">
-            <ul className="flex flex-col gap-2">
-              {company.phones.map((phone) => (
-                <li key={phone.tel}>
-                  <a
-                    href={`tel:${phone.tel}`}
-                    className="font-medium text-[var(--color-gold-strong)] underline-offset-4 hover:underline"
-                  >
-                    {phone.display}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </ContactCard>
+          <CountryPhoneGroup groups={company.phones} />
           <ContactCard label="Email">
             <a
               href={`mailto:${company.email}`}

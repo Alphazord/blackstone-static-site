@@ -19,6 +19,8 @@ import {
   type EnquiryErrors,
   type EnquiryValues,
 } from "@/lib/enquiry";
+import Link from "next/link";
+import { CountryPhoneGroup } from "@/components/cards/CountryPhoneGroup";
 
 const OTHER_PRODUCT = "Other / Not sure";
 const OTHER_INDUSTRY = "Other";
@@ -251,27 +253,27 @@ export function EnquiryForm() {
               {company.email}
             </a>{" "}
             or call{" "}
-            {company.phones.map((phone, index) => (
+            {company.allPhones.map((phone, index) => (
               <span key={phone.tel}>
                 {index > 0 ? " / " : ""}
-                <a
+                <Link
                   href={`tel:${phone.tel}`}
                   className="font-semibold text-[var(--color-gold-strong)] underline underline-offset-4"
                 >
                   {phone.display}
-                </a>
+                </Link>
               </span>
             ))}
             .
           </p>
 
           <div className="mt-4 flex flex-wrap gap-3">
-            <a
+            <Link
               href={mailto}
               className="inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-[var(--color-ink)] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-charcoal)]"
             >
               Open the email draft again
-            </a>
+            </Link>
             <button
               type="button"
               onClick={handleCopy}
@@ -289,29 +291,15 @@ export function EnquiryForm() {
       ) : null}
 
       <div className="mt-8 border-t border-[var(--color-line)] pt-6">
-        <p className="text-sm font-semibold text-[var(--color-ink)]">
-          Prefer to contact us directly?
+        <CountryPhoneGroup groups={company.phones} className="mt-4" />
+        <p className="mt-4">
+          <a
+            href={`mailto:${company.email}`}
+            className="inline-flex min-h-11 items-center break-all text-sm font-medium text-[var(--color-gold-strong)] underline-offset-4 hover:underline"
+          >
+            {company.email}
+          </a>
         </p>
-        <ul className="mt-3 flex flex-col gap-2 sm:flex sm:flex-wrap sm:gap-x-6">
-          {company.phones.map((phone) => (
-            <li key={phone.tel}>
-              <a
-                href={`tel:${phone.tel}`}
-                className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--color-gold-strong)] underline-offset-4 hover:underline"
-              >
-                {phone.display}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a
-              href={`mailto:${company.email}`}
-              className="inline-flex min-h-11 items-center break-all text-sm font-medium text-[var(--color-gold-strong)] underline-offset-4 hover:underline"
-            >
-              {company.email}
-            </a>
-          </li>
-        </ul>
       </div>
     </div>
   );

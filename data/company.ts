@@ -3,6 +3,44 @@
  * Values are taken verbatim from the Black Stone Trading company profile.
  * Nothing here may be expanded, inferred or invented.
  */
+
+/**
+ * Contact phone numbers grouped by country. Existing numbers are Indian
+ * (+91); Oman (+968) and KSA / Saudi Arabia (+966) numbers are added for
+ * the Gulf-region supply network.
+ */
+export const companyPhones = [
+  {
+    country: "India",
+    countryCode: "IN",
+    dialCode: "+91",
+    flag: "🇮🇳",
+    numbers: [
+      { display: "+91 9000162505", tel: "+919000162505" },
+      { display: "+91 9989255064", tel: "+919989255064" },
+      { display: "+91 9290111430", tel: "+919290111430" },
+    ],
+  },
+  {
+    country: "Oman",
+    countryCode: "OM",
+    dialCode: "+968",
+    flag: "🇴🇲",
+    numbers: [{ display: "+968 7749 0073", tel: "+96877490073" }],
+  },
+  {
+    country: "KSA (Saudi Arabia)",
+    countryCode: "SA",
+    dialCode: "+966",
+    flag: "🇸🇦",
+    numbers: [{ display: "+966 5612 68954", tel: "+966561268954" }],
+  },
+];
+
+/** Flat list of every phone number, for JSON-LD and generic fallbacks. */
+export const allCompanyPhones: { display: string; tel: string }[] =
+  companyPhones.flatMap((group) => group.numbers);
+
 export const company = {
   name: "Black Stone Trading Company",
   shortName: "Black Stone Trading",
@@ -27,12 +65,9 @@ export const company = {
     postalCode: "500008",
     countryCode: "IN",
   },
-  phones: [
-    { display: "+91 9000162505", tel: "+919000162505" },
-    { display: "+91 9989255064", tel: "+919989255064" },
-    { display: "+91 9290111430", tel: "+919290111430" },
-  ] as const,
-  email: "blackstone.tc10@gmail.com",
+  phones: companyPhones,
+  allPhones: allCompanyPhones,
+  email: "info@blackstonetc.com",
   /**
    * From the company profile. NOT displayed in the UI until the client
    * confirms accuracy and approval (see implementation guide §25).
