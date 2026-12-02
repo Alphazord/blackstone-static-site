@@ -52,9 +52,6 @@ export default function ProductsPage() {
           description={company.availabilityNote}
         />
         <ProductGrid className="mt-10" />
-        <p className="mt-6 text-sm text-[var(--color-muted)]">
-          Product images are illustrative artwork.
-        </p>
       </Section>
 
       {/* Enquiry panel */}
