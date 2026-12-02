@@ -10,6 +10,7 @@ import { BusinessPrincipleCard } from "@/components/cards/BusinessPrincipleCard"
 import { MissionCard, VisionCard } from "@/components/cards/VisionMissionCard";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { absoluteUrl, company } from "@/data/company";
 import { homePreviewIndustries } from "@/data/industries";
 import { businessPrinciples } from "@/data/principles";
@@ -17,12 +18,14 @@ import { businessPrinciples } from "@/data/principles";
 export const metadata: Metadata = {
   title: `${company.name} | Petrochemicals & Industrial Supply`,
   description:
-    "Black Stone Trading Company is a dependable partner for petrochemical products and industrial supply, focused on dependable sourcing and long-term relationships.",
+    "Black Stone Trading Company is a dependable partner for petrochemical products and industrial supply, focused on dependable sourcing and lasting partnerships.",
   alternates: { canonical: "/" },
   openGraph: {
     title: `${company.name} | Petrochemicals & Industrial Supply`,
     description:
-      "Black Stone Trading Company is a dependable partner for petrochemical products and industrial supply, focused on dependable sourcing and long-term relationships.",
+      "Black Stone Trading Company is a dependable partner for petrochemical products and industrial supply, focused on dependable sourcing and lasting partnerships.",
+    siteName: company.name,
+    locale: "en_US",
     url: absoluteUrl("/"),
     images: [
       {
@@ -35,27 +38,11 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: company.name,
-  url: absoluteUrl("/"),
-  logo: absoluteUrl("/images/brand/black-stone-logo.png"),
-  email: company.email,
-  telephone: company.allPhones.map((phone) => phone.tel),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.address.street,
-    addressLocality: company.address.locality,
-    postalCode: company.address.postalCode,
-    addressCountry: company.address.countryCode,
-  },
-};
-
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={organizationJsonLd} />
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={webSiteJsonLd()} />
 
       <Hero />
 

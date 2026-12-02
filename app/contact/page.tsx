@@ -6,6 +6,9 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ContactCard } from "@/components/cards/ContactCard";
 import { CountryPhoneGroup } from "@/components/cards/CountryPhoneGroup";
 import { EnquiryForm, FormSkeleton } from "@/components/form/EnquiryForm";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, organizationEntity } from "@/lib/seo";
+import { faqs } from "@/data/faq";
 import { absoluteUrl, company } from "@/data/company";
 
 export const metadata: Metadata = {
@@ -17,6 +20,8 @@ export const metadata: Metadata = {
     title: "Contact Black Stone Trading | Product & Supply Enquiries",
     description:
       "Contact Black Stone Trading Company in Hyderabad by phone, WhatsApp or email, and send your product, quantity and delivery requirements directly.",
+    siteName: company.name,
+    locale: "en_US",
     url: absoluteUrl("/contact/"),
     images: [
       {
@@ -32,6 +37,22 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact Black Stone Trading",
+          url: absoluteUrl("/contact/"),
+          mainEntity: organizationEntity(),
+        }}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact/" },
+        ])}
+      />
+      <JsonLd data={faqJsonLd(faqs)} />
       <PageHero
         eyebrow="Contact Us"
         title="Let's Discuss Your Supply Requirements"
@@ -95,6 +116,28 @@ export default function ContactPage() {
               <EnquiryForm />
             </Suspense>
           </div>
+        </div>
+      </Section>
+
+      {/* Frequently asked questions — mirrors the FAQPage JSON-LD exactly */}
+      <Section tone="white" labelledBy="contact-faq-title">
+        <SectionHeading
+          id="contact-faq-title"
+          eyebrow="FAQ"
+          title="Frequently Asked Questions"
+          description="Quick answers about our products, sourcing and how to reach us."
+        />
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:gap-10">
+          {faqs.map((faq) => (
+            <div key={faq.question}>
+              <h3 className="text-lg leading-snug font-semibold lg:text-xl">
+                {faq.question}
+              </h3>
+              <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[var(--color-muted)]">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
         </div>
       </Section>
     </>

@@ -8,7 +8,10 @@ import { SupplyNetwork } from "@/components/sections/SupplyNetwork";
 import { ContactCard } from "@/components/cards/ContactCard";
 import { CountryPhoneGroup } from "@/components/cards/CountryPhoneGroup";
 import { Button } from "@/components/ui/Button";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { absoluteUrl, company } from "@/data/company";
+import { products } from "@/data/products";
 
 export const metadata: Metadata = {
   title: {
@@ -21,6 +24,8 @@ export const metadata: Metadata = {
     title: "Petrochemical Products & Industrial Supply | Black Stone Trading",
     description:
       "Sulphur, Furnace Oil, Fuel Oil, MHO, MTO, 10 PPM, LDO and Aromatic Products. Availability and specifications are confirmed against your requirements.",
+    siteName: company.name,
+    locale: "en_US",
     url: absoluteUrl("/products/"),
     images: [
       {
@@ -33,9 +38,31 @@ export const metadata: Metadata = {
   },
 };
 
+const productListJsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Petrochemical products supplied by Black Stone Trading",
+  numberOfItems: products.length,
+  itemListElement: products.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Product",
+      name: product.name,
+    },
+  })),
+};
+
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd data={productListJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products/" },
+        ])}
+      />
       <PageHero
         eyebrow="Products & Supply"
         title="Petrochemical Products for Industrial Requirements"

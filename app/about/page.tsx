@@ -6,6 +6,8 @@ import { SectionCTA } from "@/components/sections/SectionCTA";
 import { SupplyNetwork } from "@/components/sections/SupplyNetwork";
 import { BusinessPrincipleCard } from "@/components/cards/BusinessPrincipleCard";
 import { MissionCard, VisionCard } from "@/components/cards/VisionMissionCard";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbJsonLd, organizationEntity } from "@/lib/seo";
 import { absoluteUrl, company } from "@/data/company";
 import { businessPrinciples } from "@/data/principles";
 
@@ -18,6 +20,8 @@ export const metadata: Metadata = {
     title: "About Black Stone Trading | Quality, Reliability & Trust",
     description:
       "Learn about Black Stone Trading Company: our vision, mission and approach to dependable sourcing, professional service and lasting partnerships.",
+    siteName: company.name,
+    locale: "en_US",
     url: absoluteUrl("/about/"),
     images: [
       {
@@ -30,9 +34,24 @@ export const metadata: Metadata = {
   },
 };
 
+const aboutPageJsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About Black Stone Trading",
+  url: absoluteUrl("/about/"),
+  mainEntity: organizationEntity(),
+};
+
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutPageJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about/" },
+        ])}
+      />
       <PageHero
         eyebrow="About Black Stone Trading"
         title="Built on Quality, Reliability and Trust"

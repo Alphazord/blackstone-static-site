@@ -4,8 +4,10 @@ import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { SectionCTA } from "@/components/sections/SectionCTA";
 import { IndustryGroup } from "@/components/sections/IndustryGroup";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { absoluteUrl, company } from "@/data/company";
-import { industryGroups } from "@/data/industries";
+import { allIndustries, industryGroups } from "@/data/industries";
 
 export const metadata: Metadata = {
   title: { absolute: "Industries Served | Black Stone Trading Company" },
@@ -16,6 +18,8 @@ export const metadata: Metadata = {
     title: "Industries Served | Black Stone Trading Company",
     description:
       "Explore the 14 industrial sectors Black Stone Trading Company lists, from aluminium and steel to power, marine, chemical and fertilizer applications.",
+    siteName: company.name,
+    locale: "en_US",
     url: absoluteUrl("/industries/"),
     images: [
       {
@@ -28,9 +32,31 @@ export const metadata: Metadata = {
   },
 };
 
+const industryListJsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Industrial sectors served by Black Stone Trading",
+  numberOfItems: allIndustries.length,
+  itemListElement: allIndustries.map((industry, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "DefinedTerm",
+      name: industry.name,
+    },
+  })),
+};
+
 export default function IndustriesPage() {
   return (
     <>
+      <JsonLd data={industryListJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Industries", path: "/industries/" },
+        ])}
+      />
       <PageHero
         eyebrow="Industries Served"
         title="Supporting Diverse Industrial Applications"

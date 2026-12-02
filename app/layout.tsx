@@ -19,13 +19,14 @@ export const metadata: Metadata = {
     template: `%s | ${company.shortName}`,
   },
   description:
-    "Black Stone Trading Company is a dependable partner for petrochemical products and industrial supply, focused on dependable sourcing and long-term relationships.",
+    "Black Stone Trading Company is a dependable partner for petrochemical products and industrial supply, focused on dependable sourcing and lasting partnerships.",
   openGraph: {
     type: "website",
     siteName: company.name,
+    locale: "en_US",
     title: siteTitle,
     description:
-      "Black Stone Trading Company is a dependable partner for petrochemical products and industrial supply, focused on dependable sourcing and long-term relationships.",
+      "Black Stone Trading Company is a dependable partner for petrochemical products and industrial supply, focused on dependable sourcing and lasting partnerships.",
     images: [
       {
         url: "/images/social/open-graph.png",
