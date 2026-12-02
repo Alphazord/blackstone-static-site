@@ -41,3 +41,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Baked into canonicals, sitemap, robots, OG tags and JSON-LD at
+          # build time. .env.local is gitignored, so CI must set it here or
+          # the deployed site would emit http://localhost:3000 URLs.
+          NEXT_PUBLIC_SITE_URL: https://blackstonetc.com
