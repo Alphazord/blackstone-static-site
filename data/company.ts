@@ -67,6 +67,9 @@ export const company = {
   },
   phones: companyPhones,
   allPhones: allCompanyPhones,
+  /** WhatsApp enquiry line — tel format (no +, no spaces) for wa.me links. */
+  whatsappNumber: "919000162505",
+  whatsappDisplay: "+91 90001 62505",
   email: "info@blackstonetc.com",
   /**
    * From the company profile. NOT displayed in the UI until the client

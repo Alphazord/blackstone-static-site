@@ -13,7 +13,7 @@ import { products } from "@/data/products";
 import { allIndustries } from "@/data/industries";
 import {
   buildEnquiryText,
-  buildMailto,
+  buildWhatsAppUrl,
   messageMaxLength,
   validateEnquiry,
   type EnquiryErrors,
@@ -49,7 +49,8 @@ const emptyValues: EnquiryValues = {
 
 /**
  * Business enquiry form. Client-side validation only; a valid submission
- * prepares a `mailto:` draft addressed to the company inbox. Nothing is
+ * opens WhatsApp (app on mobile, WhatsApp Web on desktop) with a pre-filled
+ * enquiry message addressed to the company's WhatsApp line. Nothing is
  * stored, transmitted or logged by the site, and the UI never claims that a
  * message has been delivered.
  */
@@ -68,7 +69,7 @@ export function EnquiryForm() {
 
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [submitted, setSubmitted] = useState(false);
-  const [mailto, setMailto] = useState<string | null>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "ok" | "fail">("idle");
 
   const update =
@@ -81,6 +82,18 @@ export function EnquiryForm() {
 
   const revalidate = (): void => {
     if (submitted) setErrors(validateEnquiry(values));
+  };
+
+  /**
+   * Opens WhatsApp in a new tab (the submit click is a user gesture, so this
+   * is allowed on iOS, Android and desktop). If a browser blocks the new tab,
+   * fall back to navigating this one — WhatsApp still opens either way.
+   */
+  const openWhatsApp = (url: string): void => {
+    const newTab = window.open(url, "_blank");
+    if (!newTab) {
+      window.location.href = url;
+    }
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
@@ -96,10 +109,10 @@ export function EnquiryForm() {
       return;
     }
 
-    const url = buildMailto(values);
-    setMailto(url);
+    const url = buildWhatsAppUrl(values);
+    setWhatsappUrl(url);
     setCopyState("idle");
-    window.location.href = url;
+    openWhatsApp(url);
   };
 
   const handleCopy = async (): Promise<void> => {
@@ -215,37 +228,36 @@ export function EnquiryForm() {
         <div className="sm:col-span-2">
           <p className="rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-ivory)] p-4 text-sm leading-relaxed text-[var(--color-muted)]">
             <span className="font-semibold text-[var(--color-ink)]">
-              Submitting this form opens your email application with a prepared
-              enquiry.
+              Your enquiry opens in WhatsApp, ready to send.
             </span>{" "}
-            Your message is sent only after you send it from that application.
+            Review the message and press send to deliver it directly to our
+            team.
           </p>
 
           <button
             type="submit"
             className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-[var(--radius-control)] bg-[var(--color-gold)] px-6 text-[0.9375rem] font-semibold text-[var(--color-ink)] transition-colors duration-150 hover:bg-[var(--color-gold-hover)] sm:w-auto"
           >
-            Prepare Email Enquiry
+            Send via WhatsApp
           </button>
         </div>
       </form>
 
-      {mailto ? (
+      {whatsappUrl ? (
         <div
           role="status"
           aria-live="polite"
           className="mt-6 rounded-[var(--radius-card)] border border-[var(--color-gold)] bg-[var(--color-ivory)] p-5"
         >
           <p className="text-base font-semibold text-[var(--color-ink)]">
-            Email draft prepared.
+            Your enquiry is ready in WhatsApp.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
-            Your email application should now open with your enquiry. Nothing
-            has been sent yet — your message is sent only after you press Send
-            in that application.
+            Review the pre-filled message and press send to deliver it to our
+            team. Nothing has been sent yet.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
-            If nothing opened, email us at{" "}
+            If WhatsApp did not open, email us at{" "}
             <a
               href={`mailto:${company.email}`}
               className="font-semibold text-[var(--color-gold-strong)] underline underline-offset-4"
@@ -269,10 +281,10 @@ export function EnquiryForm() {
 
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
-              href={mailto}
+              href={whatsappUrl}
               className="inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-[var(--color-ink)] px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-charcoal)]"
             >
-              Open the email draft again
+              Open WhatsApp
             </Link>
             <button
               type="button"

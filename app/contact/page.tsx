@@ -11,12 +11,12 @@ import { absoluteUrl, company } from "@/data/company";
 export const metadata: Metadata = {
   title: { absolute: "Contact Black Stone Trading | Product & Supply Enquiries" },
   description:
-    "Contact Black Stone Trading Company in Hyderabad by phone or email, or prepare an email enquiry about your product, quantity and delivery requirements.",
+    "Contact Black Stone Trading Company in Hyderabad by phone, WhatsApp or email, and send your product, quantity and delivery requirements directly.",
   alternates: { canonical: "/contact/" },
   openGraph: {
     title: "Contact Black Stone Trading | Product & Supply Enquiries",
     description:
-      "Contact Black Stone Trading Company in Hyderabad by phone or email, or prepare an email enquiry about your product, quantity and delivery requirements.",
+      "Contact Black Stone Trading Company in Hyderabad by phone, WhatsApp or email, and send your product, quantity and delivery requirements directly.",
     url: absoluteUrl("/contact/"),
     images: [
       {
@@ -48,7 +48,7 @@ export default function ContactPage() {
         <SectionHeading
           id="contact-details-title"
           title="Our Contact Details"
-          description="Reach our team directly by phone or email, or send your requirements using the enquiry form."
+          description="Reach our team directly by phone, WhatsApp or email, or send your requirements using the enquiry form."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:gap-8">
           <ContactCard label="Office Address">
@@ -87,8 +87,10 @@ export default function ContactPage() {
               description="Share your product, quantity and delivery details and we will respond to your enquiry."
             />
             <p className="mt-6 rounded-[var(--radius-card)] border border-[var(--color-line)] bg-white p-5 text-sm leading-relaxed text-[var(--color-muted)]">
-              Your enquiry is prepared as an email draft in your own email
-              application. Nothing is stored by this website.
+              We&apos;d love to hear from you. Share your product, quantity and delivery
+              requirements below. When you submit the form, your enquiry opens
+              in WhatsApp so you can review it and send it straight to our
+              team.
             </p>
           </div>
 

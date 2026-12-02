@@ -114,3 +114,14 @@ export function buildMailto(values: EnquiryValues): string {
     subject,
   )}&body=${encodeURIComponent(body)}`;
 }
+
+/**
+ * Builds a `wa.me` link containing the enquiry as a pre-filled WhatsApp
+ * message. The `wa.me` short-link opens the WhatsApp app on iOS and Android,
+ * and WhatsApp Web on desktop browsers — so it works on every device.
+ * The number is in international format without `+`, spaces or dashes.
+ */
+export function buildWhatsAppUrl(values: EnquiryValues): string {
+  const text = buildEnquiryText(values);
+  return `https://wa.me/${company.whatsappNumber}?text=${encodeURIComponent(text)}`;
+}
