@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # Manual safety net: lets a deploy be re-run from the Actions tab if a
+  # push ever fails to trigger automatically.
+  workflow_dispatch:
 
 concurrency:
   group: deploy-blackstone
