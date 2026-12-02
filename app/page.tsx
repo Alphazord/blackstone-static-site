@@ -70,7 +70,7 @@ export default function HomePage() {
             <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[var(--color-muted)] lg:text-lg">
               {company.introduction}
             </p>
-            <Button href="/about" variant="link" className="mt-6">
+            <Button href="/about/" variant="link" className="mt-6">
               Learn more about us
             </Button>
           </div>
@@ -92,7 +92,7 @@ export default function HomePage() {
         />
         <ProductGrid className="mt-10" />
         <div className="mt-8">
-          <Button href="/products" variant="secondary">
+          <Button href="/products/" variant="secondary">
             View Product Details
           </Button>
         </div>
@@ -108,7 +108,7 @@ export default function HomePage() {
         />
         <SupplyNetwork showBackground className="mt-10" />
         <div className="mt-8">
-          <Button href="/products#supply-network" variant="link">
+          <Button href="/products/#supply-network" variant="link">
             See supply details
           </Button>
         </div>
@@ -122,9 +122,13 @@ export default function HomePage() {
           title="Industries We Serve"
           description={company.industriesNote}
         />
-        <IndustryGrid industries={homePreviewIndustries} className="mt-10" />
+        <IndustryGrid
+          industries={homePreviewIndustries}
+          renumber
+          className="mt-10"
+        />
         <div className="mt-8">
-          <Button href="/industries" variant="secondary">
+          <Button href="/industries/" variant="secondary">
             View All Industries
           </Button>
         </div>
@@ -153,7 +157,7 @@ export default function HomePage() {
       <SectionCTA
         title="Looking for a Reliable Petrochemical Supply Partner?"
         description="Tell us your product, quantity and delivery requirements."
-        actions={[{ label: "Send an Enquiry", href: "/contact", variant: "primary" }]}
+        actions={[{ label: "Send an Enquiry", href: "/contact/", variant: "primary" }]}
       />
     </>
   );

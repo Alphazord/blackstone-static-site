@@ -5,10 +5,10 @@ export interface NavItem {
 
 export const navItems: readonly NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Products", href: "/products" },
-  { label: "Industries", href: "/industries" },
-  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about/" },
+  { label: "Products", href: "/products/" },
+  { label: "Industries", href: "/industries/" },
+  { label: "Contact", href: "/contact/" },
 ] as const;
 
-export const headerCta = { label: "Send an Enquiry", href: "/contact" } as const;
+export const headerCta = { label: "Send an Enquiry", href: "/contact/" } as const;

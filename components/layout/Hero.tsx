@@ -49,10 +49,10 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-            <Button href="/products" variant="primary" className="w-full sm:w-auto">
+            <Button href="/products/" variant="primary" className="w-full sm:w-auto">
               Explore Our Products
             </Button>
-            <Button href="/contact" variant="outline-light" className="w-full sm:w-auto">
+            <Button href="/contact/" variant="outline-light" className="w-full sm:w-auto">
               Discuss Your Requirements
             </Button>
           </div>

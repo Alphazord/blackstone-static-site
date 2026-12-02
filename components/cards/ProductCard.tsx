@@ -1,4 +1,5 @@
 import type { SVGProps } from "react";
+import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/JsonLd";
 import type { Product } from "@/data/products";
 import {
@@ -30,7 +31,7 @@ const PRODUCT_ICONS: Record<string, React.ComponentType<SVGProps<SVGSVGElement>>
 
 /** Single product tile: number, name and an enquiry action. */
 export function ProductCard({ product }: Props) {
-  const Icon = PRODUCT_ICONS[product.slug];
+  const Icon = PRODUCT_ICONS[product.slug] ?? FlaskConical;
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-line)] bg-white transition-[border-color,box-shadow] duration-150 hover:border-[var(--color-gold)] hover:shadow-[var(--shadow-card)]">
@@ -46,13 +47,13 @@ export function ProductCard({ product }: Props) {
           {product.name}
         </h3>
         <div className="flex-1" />
-        <a
-          href={`/contact?product=${product.slug}`}
+        <Link
+          href={`/contact/?product=${product.slug}`}
           className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--color-gold-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--color-ink)] hover:underline"
         >
           Enquire about {product.name}
           <ArrowIcon />
-        </a>
+        </Link>
       </div>
     </article>
   );

@@ -8,8 +8,6 @@ type PhoneNumber = {
 type PhoneGroup = {
   country: string;
   countryCode: string;
-  dialCode: string;
-  flag: string;
   numbers: readonly PhoneNumber[];
 };
 

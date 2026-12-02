@@ -5,12 +5,10 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 import { SectionCTA } from "@/components/sections/SectionCTA";
 import { ProductGrid } from "@/components/sections/ProductGrid";
 import { SupplyNetwork } from "@/components/sections/SupplyNetwork";
-import { ProductGallery } from "@/components/sections/ProductGallery";
 import { ContactCard } from "@/components/cards/ContactCard";
 import { CountryPhoneGroup } from "@/components/cards/CountryPhoneGroup";
 import { Button } from "@/components/ui/Button";
 import { absoluteUrl, company } from "@/data/company";
-import { sulphurPhotos } from "@/data/products";
 
 export const metadata: Metadata = {
   title: {
@@ -72,7 +70,7 @@ export default function ProductsPage() {
             Tell us your requirement and we will respond to your enquiry.
           </p>
           <div className="mt-6">
-            <Button href="/contact">Send an Enquiry</Button>
+            <Button href="/contact/">Send an Enquiry</Button>
           </div>
         </div>
       </Section>
@@ -95,8 +93,7 @@ export default function ProductsPage() {
           title="Availability and Specifications"
           description="Product availability and specifications can be confirmed against individual requirements. Contact our team to discuss your product, quantity and delivery requirements."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:max-w-4xl">
-          <CountryPhoneGroup groups={company.phones} />
+        <div className="mt-10 max-w-2xl">
           <ContactCard label="Email">
             <a
               href={`mailto:${company.email}`}
@@ -106,22 +103,15 @@ export default function ProductsPage() {
             </a>
           </ContactCard>
         </div>
+        <div className="mt-8">
+          <CountryPhoneGroup groups={company.phones} />
+        </div>
       </Section>
-
-      {/* Real product photographs */}
-      {/* <Section tone="white" labelledBy="products-gallery-title"> */}
-        {/* <ProductGallery
-          headingId="products-gallery-title"
-          heading="Sulphur Lumps — Photographs from Our Profile"
-          images={sulphurPhotos}
-          caption="Photographs supplied in the Black Stone Trading company profile. Availability and specifications are confirmed against individual requirements."
-        /> */}
-      {/* </Section> */}
 
       <SectionCTA
         title="Discuss Your Product Requirements"
         description={company.availabilityNote}
-        actions={[{ label: "Send an Enquiry", href: "/contact", variant: "primary" }]}
+        actions={[{ label: "Send an Enquiry", href: "/contact/", variant: "primary" }]}
       />
     </>
   );

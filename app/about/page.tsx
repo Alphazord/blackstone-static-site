@@ -120,8 +120,8 @@ export default function AboutPage() {
         title="Explore Our Petrochemical Product Portfolio"
         description={company.availabilityNote}
         actions={[
-          { label: "View Our Products", href: "/products", variant: "primary" },
-          { label: "Contact Us", href: "/contact", variant: "outline-light" },
+          { label: "View Our Products", href: "/products/", variant: "primary" },
+          { label: "Contact Us", href: "/contact/", variant: "outline-light" },
         ]}
       />
     </>

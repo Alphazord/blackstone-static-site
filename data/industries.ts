@@ -22,7 +22,8 @@ const i = (n: number, slug: string, name: string): Industry => ({
  * All fourteen sectors listed in the company profile.
  * Grouping is a presentation device only — the industry labels themselves are
  * the profile's exact wording and must not be renamed, merged or expanded.
- * `id` numbers follow the profile's order (1 Aluminium … 14 Fertilizer units).
+ * `id` numbers follow the profile's order (1 Pharmaceutical industry …
+ * 14 Paper mills).
  */
 export const industryGroups: readonly IndustryGroupData[] = [
  {

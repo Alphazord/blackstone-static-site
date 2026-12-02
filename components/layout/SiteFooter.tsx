@@ -6,9 +6,9 @@ import { company } from "@/data/company";
 import { navItems } from "@/data/navigation";
 
 const exploreLinks = [
-  { label: "Products & Supply", href: "/products" },
-  { label: "Availability", href: "/products#availability" },
-  { label: "Send an Enquiry", href: "/contact" },
+  { label: "Products & Supply", href: "/products/" },
+  { label: "Availability", href: "/products/#availability" },
+  { label: "Send an Enquiry", href: "/contact/" },
 ] as const;
 
 /** Dark site footer: brand, navigation, contact details and developer credit. */
@@ -52,7 +52,7 @@ export function SiteFooter() {
               {company.tagline}
             </p>
             <Link
-              href="/contact"
+              href="/contact/"
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] bg-[var(--color-gold)] px-6 text-sm font-semibold text-[var(--color-ink)] transition-colors duration-150 hover:bg-[var(--color-gold-hover)]"
             >
               Send an Enquiry

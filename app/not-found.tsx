@@ -28,7 +28,7 @@ export default function NotFound() {
               Back to Home
             </Link>
             <Link
-              href="/contact"
+              href="/contact/"
               className="inline-flex min-h-12 items-center justify-center rounded-[var(--radius-control)] border-[1.5px] border-[var(--color-ink)] px-6 text-[0.9375rem] font-semibold text-[var(--color-ink)] transition-colors duration-150 hover:bg-[var(--color-ink)] hover:text-white"
             >
               Contact Us

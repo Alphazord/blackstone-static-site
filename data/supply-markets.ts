@@ -15,9 +15,6 @@ export const supplyMarkets: readonly SupplyMarket[] = [
   { code: "UAE", name: "United Arab Emirates" },
 ] as const;
 
-export const supplyHeading =
-  "Sourcing from key markets across the Gulf region";
-
 export const supplyCaption =
   "Regional sourcing • Business-to-business supply • Local and international reach";
 

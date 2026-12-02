@@ -13,8 +13,6 @@ export const companyPhones = [
   {
     country: "India",
     countryCode: "IN",
-    dialCode: "+91",
-    flag: "🇮🇳",
     numbers: [
       { display: "+91 9000162505", tel: "+919000162505" },
       { display: "+91 9989255064", tel: "+919989255064" },
@@ -24,15 +22,11 @@ export const companyPhones = [
   {
     country: "Oman",
     countryCode: "OM",
-    dialCode: "+968",
-    flag: "🇴🇲",
     numbers: [{ display: "+968 7749 0073", tel: "+96877490073" }],
   },
   {
     country: "KSA (Saudi Arabia)",
     countryCode: "SA",
-    dialCode: "+966",
-    flag: "🇸🇦",
     numbers: [{ display: "+966 5612 68954", tel: "+966561268954" }],
   },
 ];
@@ -54,8 +48,6 @@ export const company = {
   availabilityNote:
     "Product availability and specifications can be confirmed against individual requirements.",
   supplyHeading: "Sourcing from key markets across the Gulf region",
-  supplyCaption:
-    "Regional sourcing • Business-to-business supply • Local and international reach",
   industriesNote: "Supporting a broad range of industrial and energy applications.",
   address: {
     lines: ["13-6-437/5/H/A, Khader Bagh, Mehdipatnam", "Hyderabad – 500008, India"],
@@ -69,7 +61,6 @@ export const company = {
   allPhones: allCompanyPhones,
   /** WhatsApp enquiry line — tel format (no +, no spaces) for wa.me links. */
   whatsappNumber: "919000162505",
-  whatsappDisplay: "+91 90001 62505",
   email: "info@blackstonetc.com",
   /**
    * From the company profile. NOT displayed in the UI until the client

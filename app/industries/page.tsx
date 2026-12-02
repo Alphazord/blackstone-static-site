@@ -73,7 +73,7 @@ export default function IndustriesPage() {
       <SectionCTA
         title="Tell Us About Your Industrial Supply Requirements"
         description={company.industriesNote}
-        actions={[{ label: "Contact Our Team", href: "/contact", variant: "primary" }]}
+        actions={[{ label: "Contact Our Team", href: "/contact/", variant: "primary" }]}
       />
     </>
   );

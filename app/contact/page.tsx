@@ -29,10 +29,6 @@ export const metadata: Metadata = {
   },
 };
 
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  company.address.full,
-)}`;
-
 export default function ContactPage() {
   return (
     <>
@@ -101,35 +97,6 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
-
-      {/* Office location */}
-      {/* <Section tone="white" labelledBy="contact-office-title">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <SectionHeading id="contact-office-title" title="Our Office" />
-            <address className="mt-5 space-y-1 text-base not-italic leading-relaxed text-[var(--color-muted)] lg:text-lg">
-              {company.address.lines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </address>
-            <div className="mt-6">
-              <a
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center rounded-[var(--radius-control)] border-[1.5px] border-[var(--color-ink)] px-6 text-[0.9375rem] font-semibold text-[var(--color-ink)] transition-colors duration-150 hover:bg-[var(--color-ink)] hover:text-white"
-              >
-                View on map
-              </a>
-              <p className="mt-3 text-sm text-[var(--color-muted)]">
-                Opens Google Maps in a new tab.
-              </p>
-            </div>
-          </div>
-        </div>
-      </Section> */}
     </>
   );
 }

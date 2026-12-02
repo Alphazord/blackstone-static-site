@@ -5,7 +5,7 @@ type Props = {
   className?: string;
 };
 
-/** Responsive grid of all eight product tiles (1 → 2 → 4 columns). */
+/** Responsive grid of all eight product tiles (1 → 2 → 3 → 4 columns). */
 export function ProductGrid({ className = "" }: Props) {
   return (
     <div
